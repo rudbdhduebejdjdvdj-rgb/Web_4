@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091016"><title>CONTAINMENT — Protocolo Cero</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#091016;--panel:#111c25;--line:#263946;--txt:#e8f0f3;--muted:#91a5b1;--lime:#b8f16b;--red:#ff625d;--blue:#61d6ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d303b,#091016 65%);color:var(--txt);font:14px Inter,system-ui,Arial}.app{max-width:1500px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 2px 15px}.brand{font-weight:900;letter-spacing:.18em;font-size:19px}.brand span{color:var(--lime)}.sub,.muted{color:var(--muted);font-size:10px;letter-spacing:.15em}.status{display:flex;gap:8px;flex-wrap:wrap}.pill,.stat,.panel{background:#111c25;border:1px solid var(--line);border-radius:7px}.pill{padding:8px 11px;font-size:11px}.pill b{color:var(--lime);margin-left:5px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.stat{padding:10px 12px}.stat small{color:var(--muted);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.stat strong{display:block;font-size:21px;margin-top:3px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px}.mapbox{border:1px solid #344853;border-radius:8px;overflow:hidden;position:relative;box-shadow:0 20px 60px #0008}#map{height:650px;width:100%;background:#17242b}.maplabel{position:absolute;z-index:500;top:12px;left:12px;background:#071016d9;border:1px solid #ffffff24;border-radius:5px;padding:8px 10px;font-size:10px;letter-spacing:.15em;pointer-events:none}.side{display:flex;flex-direction:column;gap:10px}.panel{padding:13px}.ptitle{font-size:10px;letter-spacing:.17em;color:#aabdc7;font-weight:800;margin-bottom:10px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tool,.btn{border:1px solid var(--line);background:#0b151d;color:var(--txt);border-radius:5px;padding:10px;text-align:left;cursor:pointer;font:inherit}.tool{min-height:60px}.tool b{display:block;font-size:11px}.tool small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.tool.active{border-color:var(--lime);background:#1b2c21}.btn{font-size:11px;font-weight:800;text-align:center}.btn.primary{background:var(--lime);color:#111a0b;border-color:var(--lime)}.btn.danger{border-color:#74403c;color:#ff938c}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.feed{height:150px;overflow:auto;background:#080f14;border:1px solid var(--line);border-radius:5px;padding:9px;font:10px/1.6 ui-monospace,monospace;color:#a9bbc4}.feed div{padding:2px 0;border-bottom:1px solid #ffffff0a}.feed .alert{color:#ff938c}.feed .good{color:var(--lime)}.hint{color:var(--muted);font-size:10px;line-height:1.55}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:#c3d0d6;margin-top:10px}.leaflet-container{font:inherit}.leaflet-control-attribution{font-size:9px!important}@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}.top{align-items:flex-start;flex-direction:column}#map{height:58vh;min-height:430px}.app{padding:9px}.stats{gap:5px}.stat{padding:8px}.stat strong{font-size:16px}}@media(max-width:520px){.side{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.wide{grid-column:auto}.brand{font-size:16px}}
+/* HUD refresh */
+body{background:radial-gradient(ellipse at 50% -25%,#263b46 0%,#0a1118 58%,#070c11 100%);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+.app{max-width:1680px;padding:22px}
+.top{border:1px solid #314653;background:linear-gradient(110deg,#14232d,#0c161e);border-radius:14px;padding:17px 20px;box-shadow:0 12px 35px #0005}
+.brand{font-size:22px;letter-spacing:.14em}.sub{margin-top:5px;font-size:10px}
+.pill,.stat,.panel{background:linear-gradient(145deg,#172630,#101a22);border:1px solid #2d424f;border-radius:12px}
+.pill{padding:10px 13px}.pill b{color:#c6ff79}
+.stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{padding:13px 15px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,#b8f16b,transparent)}
+.stat small{font-size:9px;letter-spacing:.16em}.stat strong{font-size:24px;letter-spacing:-.04em}
+.layout{grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+.mapbox{border:1px solid #49616d;border-radius:14px;box-shadow:0 22px 65px #0008}
+#map{height:min(72vh,820px);min-height:540px}
+.maplabel{top:14px;left:14px;border:1px solid #ffffff30;border-radius:8px;padding:10px 13px;background:#071016e8;backdrop-filter:blur(12px);font-weight:800}
+.panel{padding:16px;box-shadow:0 8px 24px #0003}
+.ptitle{font-size:10px;letter-spacing:.2em;color:#c5d5dc;margin-bottom:13px}
+.tools{gap:9px}
+.tool{min-height:74px;padding:12px;border:1px solid #2c414c;border-radius:9px;background:linear-gradient(145deg,#14232c,#0b151c);transition:border-color .15s,transform .15s,background .15s}
+.tool:hover{border-color:#8eae88;transform:translateY(-1px)}
+.tool b{font-size:12px}.tool small{font-size:10px;line-height:1.35}
+.tool.active{border-color:#c5ff76;background:linear-gradient(145deg,#293b2a,#17251d);box-shadow:inset 0 0 0 1px #c5ff7622,0 0 18px #b8f16b18}
+.btn{border-radius:9px;padding:12px 15px;text-align:center;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#d0ff8d,#9bd84e);box-shadow:0 6px 20px #a9e85b22}
+.actions{gap:9px}.feed{height:180px;border-radius:9px;background:#080e13;font-size:11px}
+.hint{font-size:11px;line-height:1.65}.legend{padding:8px 2px;font-size:11px}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}#map{height:65vh}}
+@media(max-width:650px){.app{padding:9px}.top{padding:13px;border-radius:10px}.brand{font-size:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:last-child{grid-column:span 2}.stat strong{font-size:21px}.side{grid-template-columns:1fr}#map{height:58vh;min-height:420px}.maplabel{font-size:9px;max-width:calc(100% - 24px)}}
+
+/* Tactical command interface v2 */
+:root{--accent:#c8ff78;--amber:#ffbd59;--glass:rgba(9,17,23,.9)}
+body{background:radial-gradient(ellipse at 50% -30%,#314956 0%,#101c24 42%,#070d12 100%);letter-spacing:.01em}
+.app{max-width:1760px;padding:20px}
+.top{position:relative;overflow:hidden;border:1px solid #405864;border-radius:16px;padding:18px 22px;background:linear-gradient(115deg,#1b303b 0%,#101b23 65%,#14232a 100%);box-shadow:0 18px 55px #0007}
+.top:after{content:"";position:absolute;right:-50px;top:-110px;width:280px;height:280px;border:1px solid #c8ff7820;border-radius:50%;box-shadow:0 0 0 28px #c8ff7808,0 0 0 56px #c8ff7805;pointer-events:none}
+.brand{font-size:23px;letter-spacing:.17em}.sub{font-size:10px;margin-top:7px}
+.status{position:relative;z-index:1}.pill{border-radius:8px;background:#071117aa;border-color:#536873}
+.stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin:15px 0}.stat{border-radius:12px;padding:14px 16px;background:linear-gradient(145deg,#192a34,#101a21);box-shadow:0 8px 24px #0003}
+.stat small{font-size:9px;letter-spacing:.19em}.stat strong{font-size:26px;margin-top:5px}
+.layout{grid-template-columns:minmax(0,1fr) 360px;gap:15px}
+.mapbox{border-radius:15px;border-color:#516975;box-shadow:0 24px 70px #0008}
+#map{height:min(75vh,860px);min-height:560px}
+.maplabel{border-radius:9px;padding:11px 14px;letter-spacing:.14em;background:rgba(5,12,17,.88);border-color:#ffffff30;backdrop-filter:blur(14px)}
+.side{gap:12px}.panel{border-radius:13px;padding:16px;background:linear-gradient(145deg,#182a34,#101a22);box-shadow:0 10px 28px #0004}
+.ptitle{font-size:10px;letter-spacing:.2em;color:#d4e0e5}
+.tools{gap:8px}.tool{min-height:72px;border-radius:10px;padding:11px 12px;background:linear-gradient(145deg,#172832,#0d171e);border-color:#344b57}
+.tool b{font-size:12px;letter-spacing:.01em}.tool small{font-size:10px;color:#9eb0b9;margin-top:5px}
+.tool:hover{border-color:#93b18d;background:#1a2c2d}
+.tool.active{border-color:var(--accent);background:linear-gradient(145deg,#293d2a,#17271e);box-shadow:inset 0 0 0 1px #c8ff7830,0 0 20px #c8ff7818}
+.btn{border-radius:9px;padding:12px 15px;font-size:11px;letter-spacing:.07em}
+.btn.primary{color:#111b0b}
+.actions{gap:8px;margin:12px 0}
+.feed{height:190px;border-radius:10px;padding:11px;background:#070e13;border-color:#2b404b}
+.hint{font-size:11px;line-height:1.7;color:#9fb1ba}
+.legend{gap:14px;padding:10px 3px;color:#d0dce1}
+.placement-tip{display:flex;align-items:center;gap:10px;margin:0 0 11px;padding:11px 13px;border:1px solid #526c48;border-radius:10px;background:linear-gradient(100deg,#1b2b1c,#101c19);color:#e0f6ca;font-size:11px;line-height:1.5}
+.placement-tip b{color:var(--accent);letter-spacing:.1em}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}#map{height:66vh}}
+@media(max-width:650px){.app{padding:9px}.top{padding:14px;border-radius:12px}.brand{font-size:16px}.status{gap:6px}.pill{padding:7px 8px;font-size:10px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{padding:11px}.stat:last-child{grid-column:auto}.stat strong{font-size:22px}.layout{gap:10px}.side{grid-template-columns:1fr}.panel{padding:13px}.tool{min-height:64px}#map{height:58vh;min-height:420px}.maplabel{font-size:9px;max-width:calc(100% - 24px)}.actions .btn{flex:1;min-width:42%}}
+</style></head><body><div class="app">
+<header class="top"><div><div class="brand">C<span>Ø</span>NTAINMENT <span style="color:#e8f0f3">/ PROTOCOLO CERO</span></div><div class="sub">CENTRO DE OPERACIONES · UNIDAD DE RESPUESTA TÁCTICA</div></div><div class="status"><div class="pill">SECTOR <b>GUADALAJARA</b></div><div class="pill">ESTADO <b id="state">PREPARACIÓN</b></div><div class="pill">DÍA <b id="day">01</b></div></div></header>
+<section class="stats"><div class="stat"><small>Presupuesto</small><strong id="money">€1.200</strong></div><div class="stat"><small>Civiles vivos</small><strong id="civ">180</strong></div><div class="stat"><small>Infectados</small><strong id="inf">0</strong></div><div class="stat"><small>Unidades</small><strong id="unitCount">0</strong></div><div class="stat"><small>Barreras</small><strong id="barCount">0</strong></div><div class="stat"><small>Perímetros</small><strong id="perimCount">0</strong></div></section>
+<div class="layout"><main><div class="mapbox"><div class="maplabel">GUADALAJARA · CASTILLA-LA MANCHA · MAPA EN DIRECTO</div><div id="map"></div></div><div class="legend"><span>● Civiles: blancos</span><span style="color:#35e56a">● Zombis: verdes</span><span style="color:#61d6ff">● Zona segura: azul</span><span>◆ Unidades tácticas</span></div><div class="actions"><button class="btn primary" id="start">▶ INICIAR BROTE</button><button class="btn" id="pause">Ⅱ PAUSAR</button><button class="btn" id="speed">VELOCIDAD ×1</button><button class="btn danger" id="reset">↻ REINICIAR</button></div><p class="hint">Haz clic en el mapa para colocar la herramienta seleccionada. Puedes acercar, alejar y desplazarte por Guadalajara. El mapa satelital usa Esri; edificios 3D y trazados de calles se obtienen de OpenStreetMap.</p></main>
+<aside class="side"><section class="panel"><div class="ptitle">01 / DESPLIEGUE DE CAMPO</div><div class="tools" id="units"><button class="tool active" data-tool="sniper"><b>⌖ Francotirador · €160</b><small>Largo alcance</small></button><button class="tool" data-tool="turret"><b>⊕ Torreta · €240</b><small>Fuego automático</small></button><button class="tool" data-tool="mortar"><b>◉ Morteros · €210</b><small>Daño de área</small></button><button class="tool" data-tool="guard"><b>▣ Guarnición · €130</b><small>Defensa móvil</small></button></div><p class="hint">Selecciona una unidad y colócala en el mapa.</p></section>
+<section class="panel"><div class="ptitle">02 / INFRAESTRUCTURA</div><div class="tools"><button class="tool" data-tool="shelter"><b>⌂ Refugio · €100</b><small>Zona protegida</small></button><button class="tool" data-tool="hospital"><b>✚ Hospital · €180</b><small>Recuperación</small></button><button class="tool" data-tool="depot"><b>▣ Depósito · €140</b><small>Reabastecimiento</small></button><button class="tool" data-tool="safe"><b>◎ Zona segura · Gratis</b><small>Protege civiles</small></button></div></section>
+<section class="panel"><div class="ptitle">03 / APOYO Y ÓRDENES</div><div class="tools"><button class="tool" data-tool="air"><b>✈ Ataque aéreo · €180</b><small>Solo durante el brote</small></button><button class="tool" data-tool="evac"><b>⬡ Evacuación · €120</b><small>Punto de extracción</small></button><button class="tool" data-tool="barricade"><b>▰ Barricada · €45</b><small>Bloquea el avance</small></button><button class="tool" data-tool="perimeter"><b>▱ Valla perimetral · €180</b><small>Dos esquinas para cerrar un recinto</small></button><button class="tool" data-tool="gate"><b>⇥ Puerta · €80</b><small>Añade un acceso a una valla</small></button><button class="tool" data-tool="move"><b>⇢ Mover civiles</b><small>Ordena una evacuación local</small></button></div></section>
+<section class="panel wide"><div class="ptitle">INFORME DE INTELIGENCIA</div><div class="feed" id="feed"><div class="good">[HQ] Centro de mando conectado.</div><div>[SAT] Sector de Guadalajara cargado.</div><div>[HQ] Esperando órdenes de despliegue.</div></div></section></aside></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+(()=>{const $=id=>document.getElementById(id);const map=L.map('map',{zoomControl:true,preferCanvas:true,zoomAnimation:false,fadeAnimation:false}).setView([40.6333,-3.1667],15);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'}).addTo(map);
+let money=1200,alive=180,infected=0,mode='sniper',running=false,paused=false,speed=1,day=1,units=[],people=[],zombies=[],safe=[],barricades=[],markers=[],timer=null;
+let barrierObjects=[],perimeterObjects=[],pendingPerimeterCorner=null;let buildingData=[],roadWays=[],buildingRenderer=L.canvas({padding:0.15}),buildingLayer=L.layerGroup().addTo(map),osmBusy=false,lastOsmCenter=null,osmTimer=null;
+const osmLog=(msg,type='')=>log('[MAP] '+msg,type);
+function clearBuildingLayer(){buildingLayer.clearLayers()}
+function drawBuildings(){
+ clearBuildingLayer();
+ if(map.getZoom()<14||!buildingData.length)return;
+ const scale=Math.pow(2,map.getZoom()-15),bounds=map.getBounds().pad(.03);
+ let drawn=0;
+ for(const building of buildingData){
+  if(drawn>=500)break;
+  const g=building.geometry;if(!g||g.length<4)continue;
+  const ll=g.map(p=>[p.lat,p.lon]),bb=L.latLngBounds(ll);
+  if(!bounds.intersects(bb))continue;
+  const raw=Number(String(building.tags?.height||'').replace(/[^0-9.]/g,''))||((Number(building.tags?.['building:levels'])||2)*3.2);
+  const h=Math.max(7,Math.min(48,raw*scale*.72));
+  const base=ll.map(p=>map.latLngToContainerPoint(p)),top=base.map(p=>L.point(p.x,p.y-h));
+  const toLL=p=>map.containerPointToLatLng(p),roof=top.map(toLL);
+  for(let i=0;i<base.length;i++){const j=(i+1)%base.length;L.polygon([toLL(base[i]),toLL(base[j]),toLL(top[j]),toLL(top[i])],{renderer:buildingRenderer,color:'#17232b',weight:.6,fillColor:i%2?'#536875':'#71838d',fillOpacity:.94,interactive:false,smoothFactor:2}).addTo(buildingLayer)}
+  L.polygon(roof,{renderer:buildingRenderer,color:'#dbe4e8',weight:.6,fillColor:'#aebdc4',fillOpacity:.98,interactive:false,smoothFactor:2}).addTo(buildingLayer);drawn++;
+ }
+}
+async function requestOverpass(query){
+ const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.nchc.org.tw/api/interpreter'];
+ for(const endpoint of endpoints){
+  for(const method of ['POST','GET']){
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),18000);
+   try{
+    const url=method==='GET'?endpoint+'?data='+encodeURIComponent(query):endpoint;
+    const options=method==='GET'?{signal:controller.signal}:{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(query),signal:controller.signal};
+    const response=await fetch(url,options);
+    if(!response.ok)continue;
+    const json=await response.json();
+    if(Array.isArray(json.elements))return json.elements;
+   }catch(error){}
+   finally{clearTimeout(timeout)}
+  }
+ }
+ return null;
+}
+async function loadCityData(){
+ if(osmBusy){
+  while(osmBusy)await new Promise(resolve=>setTimeout(resolve,250));
+  if(roadWays.length||buildingData.length){drawBuildings();return}
+ }
+ if(map.getZoom()<14){osmLog('Acerca el mapa hasta zoom 14 o superior para descargar datos urbanos.','alert');return}
+ osmBusy=true;
+ try{
+  const bounds=map.getBounds().pad(.02),bbox=[bounds.getSouth(),bounds.getWest(),bounds.getNorth(),bounds.getEast()].join(',');
+  const buildingQuery='[out:json][timeout:12];way["building"]('+bbox+');out body geom;';
+  const roadQuery='[out:json][timeout:12];way["highway"~"residential|tertiary|secondary|primary|living_street|service|unclassified"]('+bbox+');out body geom;';
+  const [buildingElements,roadElements]=await Promise.all([requestOverpass(buildingQuery),requestOverpass(roadQuery)]);
+  if(buildingElements){
+   const found=buildingElements.filter(e=>e.tags?.building&&e.geometry?.length>=4).map(e=>({geometry:e.geometry,tags:e.tags}));
+   if(found.length)buildingData=found.slice(0,700);
+   drawBuildings();osmLog(found.length+' edificios OSM cargados.',found.length?'good':'alert');
+  }else osmLog('Servidor OSM sin respuesta para edificios.','alert');
+  if(roadElements){
+   const foundRoads=roadElements.filter(e=>e.tags?.highway&&e.geometry?.length>=2).map(e=>e.geometry.map(p=>({lat:p.lat,lon:p.lon})));
+   if(foundRoads.length)roadWays=foundRoads;
+   osmLog(foundRoads.length+' tramos OSM de calles cargados.',foundRoads.length?'good':'alert');
+  }else osmLog('Servidor OSM sin respuesta para calles.','alert');
+ }catch(error){osmLog('Error OSM: '+(error?.message||'desconocido'),'alert')}
+ finally{osmBusy=false}
+}
+function createFallbackRoads(){
+ const b=map.getBounds(),south=b.getSouth(),north=b.getNorth(),west=b.getWest(),east=b.getEast(),roads=[];
+ const latStep=Math.max(.0012,(north-south)/9),lngStep=Math.max(.0012,(east-west)/9);
+ for(let lat=south;lat<=north;lat+=latStep)roads.push([{lat,lng:west,lon:west},{lat,lng:east,lon:east}]);
+ for(let lon=west;lon<=east;lon+=lngStep)roads.push([{lat:south,lon},{lat:north,lon}]);
+ roadWays=roads;
+ osmLog('Modo de contingencia: rutas de simulación activadas. No son calles OSM reales.','alert');
+}
+function zombieSize(){return Math.max(6,Math.min(25,8*Math.pow(1.34,map.getZoom()-15)))}
+function zombieIcon(){const z=zombieSize();return L.divIcon({className:'',html:'<div style="width:'+z+'px;height:'+z+'px;border-radius:50%;background:#35e56a;border:1.5px solid #eaffee;box-shadow:0 0 7px #35e56a99"></div>',iconSize:[z,z],iconAnchor:[z/2,z/2]})}
+function spawnZombie(){
+ if(!roadWays.length){osmLog('No hay calles cargadas: no se genera ningún zombi fuera de la red vial.','alert');return false}
+ const way=roadWays[Math.floor(Math.random()*roadWays.length)];
+ const idx=Math.floor(Math.random()*(way.length-1));
+ const a=way[idx],b=way[idx+1],t=Math.random();
+ const z={way,index:idx,t,dir:Math.random()<.5?1:-1,marker:null,lat:a.lat+(b.lat-a.lat)*t,lng:a.lon+(b.lon-a.lon)*t};
+ z.marker=L.marker([z.lat,z.lng],{icon:zombieIcon(),zIndexOffset:800}).addTo(map).bindTooltip('Infectado · red vial');
+ zombies.push(z);markers.push(z.marker);return true;
+}
+function moveZombieOnStreet(z){
+ if(!z.way||z.way.length<2)return;
+ let distance=.0000065*speed,guard=0;
+ while(distance>0&&guard++<10){
+  const nextIndex=z.index+z.dir;
+  if(nextIndex<0||nextIndex>=z.way.length-1){z.dir*=-1;continue}
+  const a=z.way[z.index],b=z.way[z.index+1],length=Math.hypot(b.lon-a.lon,b.lat-a.lat)||1;
+  const available=z.dir>0?(1-z.t)*length:z.t*length;
+  const step=Math.min(distance,available);
+  z.t+=z.dir*step/length;distance-=step;
+  if(z.t>=1){z.t=0;z.index++}
+  else if(z.t<=0){z.t=1;z.index--}
+ }
+ z.index=Math.max(0,Math.min(z.way.length-2,z.index));
+ const a=z.way[z.index],b=z.way[z.index+1],nextLat=a.lat+(b.lat-a.lat)*z.t,nextLng=a.lon+(b.lon-a.lon)*z.t;
+ const hitBarricade=barrierObjects.some(bar=>map.distance([nextLat,nextLng],bar.center)<22);
+ const test=map.latLngToLayerPoint([nextLat,nextLng]);
+ const hitFence=perimeterObjects.some(perimeter=>perimeter.lines.some(seg=>{
+  const a=map.latLngToLayerPoint(seg.a),b=map.latLngToLayerPoint(seg.b),dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((test.x-a.x)*dx+(test.y-a.y)*dy)/l2)),x=a.x+t*dx,y=a.y+t*dy;
+  const nearGate=perimeter.gates.some(g=>map.distance(g.point,[nextLat,nextLng])<12);
+  return Math.hypot(test.x-x,test.y-y)<9&&!nearGate
+ }));
+ const hit=hitBarricade||hitFence;
+ if(hit){z.dir*=-1;z.t=z.dir>0?0:1;const p=z.way[z.index];z.lat=p.lat;z.lng=p.lon;z.marker.setLatLng([z.lat,z.lng]);return}
+ z.lat=nextLat;z.lng=nextLng;z.marker.setLatLng([z.lat,z.lng]);
+}
+const costs={sniper:160,turret:240,mortar:210,guard:130,shelter:100,hospital:180,depot:140,air:180,evac:120,barricade:45,perimeter:180,gate:80,safe:0,move:0};const labels={sniper:'Francotirador',turret:'Torreta',mortar:'Morteros',guard:'Guarnición',shelter:'Refugio',hospital:'Hospital',depot:'Depósito',air:'Ataque aéreo',evac:'Evacuación',barricade:'Barricada',perimeter:'Valla perimetral',gate:'Puerta de perímetro',safe:'Zona segura',move:'Movimiento civil'};const log=(s,t='')=>{let d=document.createElement('div');d.textContent='['+new Date().toLocaleTimeString('es-ES')+'] '+s;if(t)d.className=t;$('feed').prepend(d)};const icon=(color,txt)=>L.divIcon({className:'',html:'<div style="width:19px;height:19px;border-radius:50%;background:'+color+';border:2px solid #fff;box-shadow:0 1px 8px #000b;color:#071016;font-weight:900;font-size:10px;display:grid;place-items:center">'+txt+'</div>',iconSize:[19,19],iconAnchor:[9,9]});const put=(latlng,color,txt,title)=>L.marker(latlng,{icon:icon(color,txt)}).addTo(map).bindTooltip(title);
+map.on('zoomend',()=>{drawBuildings();const zi=zombieIcon();zombies.forEach(z=>z.marker.setIcon(zi));});map.on('moveend',()=>{drawBuildings();const center=map.getCenter();if(!lastOsmCenter||map.distance(center,lastOsmCenter)>900){clearTimeout(osmTimer);osmTimer=setTimeout(()=>{lastOsmCenter=map.getCenter();loadCityData()},650)}});setTimeout(()=>{lastOsmCenter=map.getCenter();loadCityData()},300);
+function update(){ $('money').textContent='€'+money.toLocaleString('es-ES');$('civ').textContent=alive;$('inf').textContent=infected;$('unitCount').textContent=units.length;if($('barCount'))$('barCount').textContent=barrierObjects.length;if($('perimCount'))$('perimCount').textContent=perimeterObjects.length;$('state').textContent=running?(paused?'PAUSADO':'BROTE ACTIVO'):'PREPARACIÓN';$('day').textContent=String(day).padStart(2,'0')}
+function clearAll(){markers.forEach(m=>map.removeLayer(m));markers=[];barrierObjects=[];perimeterObjects=[];pendingPerimeterCorner=null;units=[];people=[];zombies=[];safe=[];barricades=[];money=1200;alive=180;infected=0;running=false;paused=false;day=1;update();log('Sector reiniciado.')}
+function spawnPeople(){for(let i=0;i<42;i++){let lat=40.6333+(Math.random()-.5)*.018,lng=-3.1667+(Math.random()-.5)*.024;people.push({lat,lng,alive:true});markers.push(put([lat,lng],'#f4f7f8','', 'Civil'))}}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{mode=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));log('Herramienta seleccionada: '+labels[mode]+'.')});
+map.on('click',e=>{
+ if(mode==='perimeter'){
+  if(!pendingPerimeterCorner){pendingPerimeterCorner=e.latlng;log('Primera esquina marcada. Haz clic en la esquina opuesta para cerrar el perímetro.','good');return}
+  const a=pendingPerimeterCorner,b=e.latlng;pendingPerimeterCorner=null;
+  const sw=L.latLng(Math.min(a.lat,b.lat),Math.min(a.lng,b.lng)),ne=L.latLng(Math.max(a.lat,b.lat),Math.max(a.lng,b.lng));
+  if(map.distance(sw,ne)<35){log('El perímetro es demasiado pequeño. Marca dos esquinas más separadas.','alert');return}
+  const corners=[sw,L.latLng(sw.lat,ne.lng),ne,L.latLng(ne.lat,sw.lng)];
+  const lines=[];
+  for(let i=0;i<4;i++){const line=L.polyline([corners[i],corners[(i+1)%4]],{color:'#000',weight:13,opacity:.45,lineCap:'square',interactive:false}).addTo(map);const fence=L.polyline([corners[i],corners[(i+1)%4]],{color:'#d6e0d8',weight:7,opacity:.98,lineCap:'square'}).addTo(map);const stripe=L.polyline([corners[i],corners[(i+1)%4]],{color:'#8ca49b',weight:2,opacity:.95,dashArray:'3 5',interactive:false}).addTo(map);lines.push({a:corners[i],b:corners[(i+1)%4],fence,stripe});markers.push(line,fence,stripe)}
+  const cornerMarks=corners.map(p=>L.circleMarker(p,{radius:4,color:'#fff',fillColor:'#dce8df',fillOpacity:1,weight:1}).addTo(map));markers.push(...cornerMarks);
+  perimeterObjects.push({corners,lines,gates:[]});money-=costs.perimeter;log('PERÍMETRO CERRADO · cuatro vallas desplegadas. Selecciona PUERTA para añadir accesos.','good');update();return
+ }
+ if(mode==='gate'){
+  let best=null,dist=Infinity;
+  perimeterObjects.forEach((perimeter,pi)=>perimeter.lines.forEach((seg,si)=>{
+   const p=map.latLngToLayerPoint(e.latlng),a=map.latLngToLayerPoint(seg.a),b=map.latLngToLayerPoint(seg.b),dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/l2)),x=a.x+t*dx,y=a.y+t*dy,d=Math.hypot(p.x-x,p.y-y);
+   if(d<dist){dist=d;best={perimeter,pi,seg,si,point:map.layerPointToLatLng([x,y])}}
+  }));
+  if(!best||dist>45){log('Haz clic sobre una valla para instalar la puerta.','alert');return}
+  if(money<costs.gate){log('Presupuesto insuficiente para instalar la puerta.','alert');return}
+  const gate=L.marker(best.point,{icon:L.divIcon({className:'',html:'<div style="width:28px;height:24px;border:3px solid #ffe2a0;background:#314333;color:#fff4d8;font-weight:900;font-size:15px;display:grid;place-items:center;box-shadow:0 0 12px #000b">⇥</div>',iconSize:[28,24],iconAnchor:[14,12]}),zIndexOffset:1000}).addTo(map).bindTooltip('Puerta de perímetro');
+  best.perimeter.gates.push({point:best.point,marker:gate});markers.push(gate);money-=costs.gate;log('PUERTA INSTALADA · acceso añadido al perímetro.','good');update();return
+ }
+ let c=costs[mode]||0;if(money<c){log('Presupuesto insuficiente.','alert');return}if(mode==='move'){log('Selecciona un punto de destino para el movimiento civil.');return}if(mode==='air'&&!running){log('El apoyo aéreo se desbloquea al iniciar el brote.','alert');return}money-=c;let m;if(mode==='safe'||mode==='shelter'){let circle=L.circle(e.latlng,{radius:110,color:'#61d6ff',fillColor:'#61d6ff',fillOpacity:.14,weight:2}).addTo(map);markers.push(circle);safe.push(e.latlng);log('Perímetro seguro establecido.','good')}else if(mode==='barricade'){
+ let nearest=null,best=Infinity,point=map.latLngToLayerPoint(e.latlng);
+ roadWays.forEach(way=>{for(let i=0;i<way.length-1;i++){
+  const p1=map.latLngToLayerPoint([way[i].lat,way[i].lon]),p2=map.latLngToLayerPoint([way[i+1].lat,way[i+1].lon]);
+  const vx=p2.x-p1.x,vy=p2.y-p1.y,l2=vx*vx+vy*vy||1;
+  const t=Math.max(0,Math.min(1,((point.x-p1.x)*vx+(point.y-p1.y)*vy)/l2));
+  const px=p1.x+t*vx,py=p1.y+t*vy,d=Math.hypot(point.x-px,point.y-py);
+  if(d<best){best=d;nearest={x:vx,y:vy,center:map.layerPointToLatLng([px,py])}}
+ }});
+ if(!nearest||best>85){money+=c;log('Acércate a una calle y coloca la barrera a menos de 85 px de ella.','alert');update();return}
+ const len=Math.hypot(nearest.x,nearest.y)||1,nx=-nearest.y/len,ny=nearest.x/len;
+ const center=map.latLngToLayerPoint(nearest.center),half=31;
+ const pA=map.layerPointToLatLng([center.x+nx*half,center.y+ny*half]),pB=map.layerPointToLatLng([center.x-nx*half,center.y-ny*half]);
+ const shadow=L.polyline([pA,pB],{color:'#000000',weight:16,opacity:.65,lineCap:'square',interactive:false}).addTo(map);
+ const line=L.polyline([pA,pB],{color:'#ffad42',weight:10,opacity:1,lineCap:'square'}).addTo(map);
+ const edge=L.polyline([pA,pB],{color:'#fff0c9',weight:2,opacity:.95,dashArray:'5 4',interactive:false}).addTo(map);
+ m=L.circleMarker(nearest.center,{radius:5,color:'#fff0c9',fillColor:'#ffbd59',fillOpacity:1,weight:1}).addTo(map);
+ markers.push(shadow,line,edge,m);
+ barrierObjects.push({center:nearest.center,a:pA,b:pB,line,edge,marker:m});
+ barricades.push(nearest.center);
+ log('BARRERA COLOCADA · paso bloqueado en esta calle.','good')
+}else if(mode==='evac'){m=put(e.latlng,'#61d6ff','E','Punto de evacuación');markers.push(m);log('Punto de evacuación habilitado.','good')}else if(mode==='air'){m=L.circle(e.latlng,{radius:180,color:'#ff625d',fillColor:'#ff625d',fillOpacity:.25}).addTo(map);markers.push(m);infected=Math.max(0,infected-3);log('Ataque aéreo ejecutado.','alert')}else if(['sniper','turret','mortar','guard'].includes(mode)){m=put(e.latlng,'#f2bd61','◆',labels[mode]);markers.push(m);units.push({lat:e.latlng.lat,lng:e.latlng.lng,type:mode});log(labels[mode]+' desplegado.','good')}else{m=put(e.latlng,'#a5e87a','+',labels[mode]);markers.push(m);log(labels[mode]+' instalado.','good')}update()});
+$('start').onclick=async()=>{
+ if(running)return;
+ if(!roadWays.length){log('Intentando cargar la red de calles…');await loadCityData()}
+ if(!roadWays.length)createFallbackRoads();
+ running=true;paused=false;day=1;infected=0;
+ for(let i=0;i<8;i++)spawnZombie();
+ infected=zombies.length;
+ log('ALERTA ROJA: brote detectado. Simulación iniciada.','alert');
+ update();
+ if(timer)clearInterval(timer);
+ timer=setInterval(()=>{
+  if(!running||paused)return;
+  day+=.04;
+  if(Math.random()<.25&&zombies.length<45)spawnZombie();
+  zombies.forEach(moveZombieOnStreet);
+  infected=zombies.length;
+  let protectedCount=safe.length*5;
+  alive=Math.max(0,180-Math.floor(day*2)+protectedCount);
+  if(day>=10||alive<=0){running=false;log('Fin de jornada. Revisa el perímetro y reorganiza las defensas.','alert')}
+  update()
+ },1200)
+}
+$('pause').onclick=()=>{paused=!paused;log(paused?'Operación pausada.':'Operación reanudada.');update()};$('speed').onclick=()=>{speed=speed===1?2:speed===2?3:1;$('speed').textContent='VELOCIDAD ×'+speed};$('reset').onclick=()=>{if(timer)clearInterval(timer);clearAll();spawnPeople()};spawnPeople();update();
+})();
+</script></body></html>

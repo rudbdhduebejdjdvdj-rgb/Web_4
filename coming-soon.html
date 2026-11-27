@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17151d">
+<meta name="description" content="Estamos construyendo algo especial. Agencia Estévez — muy pronto.">
+<title>Estamos construyendo · Agencia Estévez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17151d;--ink:#f4eff8;--muted:#aaa1b4;--lav:#d9c8f2;--pink:#f0d7e8;--line:#ffffff18}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 42%,#44354f 0,#24202c 37%,var(--bg) 75%);color:var(--ink);font-family:"DM Sans",sans-serif;display:grid;place-items:center;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+main{position:relative;width:min(760px,calc(100% - 36px));padding:54px 28px 42px;text-align:center;display:flex;align-items:center;flex-direction:column}
+.brand{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:10px;font:500 10px "DM Mono",monospace;letter-spacing:.14em;color:#e8dff0}.brand-mark{width:30px;height:30px;border:1px solid #d9c8f277;border-radius:9px;display:grid;place-items:center;font:800 17px Manrope;color:var(--lav)}
+.kicker{margin:18px 0 0;color:#c7b5dc;font:10px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+h1{font:700 clamp(38px,7vw,68px)/1.02 Manrope,sans-serif;letter-spacing:-.065em;margin:18px 0 14px}h1 span{color:var(--lav)}
+.lead{max-width:480px;color:var(--muted);font-size:15px;line-height:1.75;margin:0 auto}
+.mascot-wrap{position:relative;width:210px;height:210px;margin:34px auto 28px;display:grid;place-items:center}
+.orbit{position:absolute;inset:5px;border:1px solid #d9c8f233;border-radius:50%;animation:spin 24s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:7px;height:7px;background:#d9c8f2;border-radius:50%;box-shadow:0 0 18px #d9c8f2}.orbit:before{top:22px;left:31px}.orbit:after{bottom:27px;right:23px}
+.halo{position:absolute;width:154px;height:154px;border-radius:50%;background:#c9a9ee18;filter:blur(16px);animation:breathe 3s ease-in-out infinite}
+.pet-face{position:relative;z-index:1;width:126px;height:126px;border-radius:43% 57% 51% 49%;background:linear-gradient(145deg,#f3d9e8,#d9c8f2);box-shadow:inset -12px -13px 0 #b9a4d533,0 20px 55px #0005;transform:rotate(-7deg);animation:float 4s ease-in-out infinite}
+.pet-face:before,.pet-face:after{content:"";position:absolute;top:-12px;width:34px;height:43px;background:#dfcbed;border-radius:90% 10% 70% 20%;z-index:-1}.pet-face:before{left:18px;transform:rotate(-24deg)}.pet-face:after{right:18px;transform:rotate(24deg) scaleX(-1)}
+.eye{position:absolute;top:48px;width:10px;height:14px;border-radius:50%;background:#51445d}.eye.left{left:35px}.eye.right{right:35px}
+.cheek{position:absolute;top:68px;width:18px;height:11px;border-radius:50%;background:#e8aebe99}.cheek.left{left:18px}.cheek.right{right:18px}
+.mouth{position:absolute;left:56px;top:69px;width:15px;height:10px;border-bottom:2px solid #66516d;border-radius:50%}
+.spark{position:absolute;right:-20px;top:-18px;color:#e7d4ff;font-size:27px;animation:twinkle 1.8s ease-in-out infinite alternate}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #d9c8f233;border-radius:99px;background:#ffffff08;color:#e5d9f0;font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.dot{width:7px;height:7px;background:#b9e5ad;border-radius:50%;box-shadow:0 0 12px #b9e5ad;animation:pulse 1.6s infinite}
+footer{position:fixed;bottom:22px;left:20px;right:20px;display:flex;justify-content:space-between;color:#847b8e;font:9px "DM Mono",monospace;letter-spacing:.12em}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-10px) rotate(2deg)}}@keyframes breathe{50%{transform:scale(1.18);opacity:.65}}@keyframes twinkle{to{transform:rotate(18deg) scale(1.2);opacity:.65}}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #b9e5ad}}
+@media(max-width:560px){main{padding-top:62px}.brand{top:18px;left:18px}.mascot-wrap{width:180px;height:180px;margin:26px auto 22px}.pet-face{transform:scale(.9);animation:float 4s ease-in-out infinite}footer{font-size:8px;gap:12px;flex-wrap:wrap;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><span class="brand-mark">A.</span><span>AGENCIA ESTÉVEZ</span></div>
+<div class="kicker">Una nueva experiencia está tomando forma</div>
+<h1>Estamos construyendo<br><span>algo especial.</span></h1>
+<p class="lead">Estamos trabajando en nuestra nueva web para enseñarte todo lo que podemos crear. Volvemos muy pronto con ideas, proyectos y tecnología.</p>
+<div class="mascot-wrap" role="img" aria-label="Piña, la mascota y asistente de Agencia Estévez"><div class="orbit"></div><div class="halo"></div><div class="pet-face"><i class="eye left"></i><i class="eye right"></i><i class="cheek left"></i><i class="cheek right"></i><i class="mouth"></i><b class="spark">✦</b></div></div>
+<div class="pill"><span class="dot"></span> Piña está preparando todo</div>
+</main>
+<footer><span>DISEÑO · TECNOLOGÍA · IDEAS</span><span>AGENCIA ESTÉVEZ © 2026</span></footer>
+</body></html>

@@ -1,86 +1,48 @@
 <!doctype html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11130f">
-<meta name="description" content="Alejandro Estévez — diseño y desarrollo web, inteligencia artificial, automatización y productos digitales.">
-<meta property="og:title" content="Alejandro Estévez® — Digital craft & technology"><meta property="og:description" content="Diseño, desarrollo y tecnología para convertir ideas en experiencias digitales."><meta property="og:type" content="website">
-<title>Alejandro Estévez® — Digital craft & technology</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><div class="grain" aria-hidden="true"></div>
-<div class="crowdfund-ribbon"><span class="crowdfund-pulse"></span><span>UN NUEVO PROYECTO ESTÁ EN CAMINO</span><a href="#contact">DESCUBRE EL CROWDFUNDING <b>↗</b></a></div>
-
-<header class="site-header" id="top"><a class="wordmark" href="#top" aria-label="Inicio"><span class="mark">A<span>.</span></span><span class="wordmark-name">ALEJANDRO ESTÉVEZ<small>INDEPENDENT DIGITAL STUDIO</small></span></a>
-<nav class="main-nav" id="mainNav"><a href="#work">Trabajo</a><a href="#capabilities">Qué hago</a><a href="#process">Proceso</a><a href="#about">Sobre mí</a></nav><a class="header-cta" href="#contact">Hablemos <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button></header>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17151d">
+<meta name="description" content="Estamos construyendo algo especial. Agencia Estévez — muy pronto.">
+<title>Estamos construyendo · Agencia Estévez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17151d;--ink:#f4eff8;--muted:#aaa1b4;--lav:#d9c8f2;--pink:#f0d7e8;--line:#ffffff18}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 42%,#44354f 0,#24202c 37%,var(--bg) 75%);color:var(--ink);font-family:"DM Sans",sans-serif;display:grid;place-items:center;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
+main{position:relative;width:min(760px,calc(100% - 36px));padding:54px 28px 42px;text-align:center;display:flex;align-items:center;flex-direction:column}
+.brand{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:10px;font:500 10px "DM Mono",monospace;letter-spacing:.14em;color:#e8dff0}.brand-mark{width:30px;height:30px;border:1px solid #d9c8f277;border-radius:9px;display:grid;place-items:center;font:800 17px Manrope;color:var(--lav)}
+.kicker{margin:18px 0 0;color:#c7b5dc;font:10px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+h1{font:700 clamp(38px,7vw,68px)/1.02 Manrope,sans-serif;letter-spacing:-.065em;margin:18px 0 14px}h1 span{color:var(--lav)}
+.lead{max-width:480px;color:var(--muted);font-size:15px;line-height:1.75;margin:0 auto}
+.mascot-wrap{position:relative;width:210px;height:210px;margin:34px auto 28px;display:grid;place-items:center}
+.orbit{position:absolute;inset:5px;border:1px solid #d9c8f233;border-radius:50%;animation:spin 24s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:7px;height:7px;background:#d9c8f2;border-radius:50%;box-shadow:0 0 18px #d9c8f2}.orbit:before{top:22px;left:31px}.orbit:after{bottom:27px;right:23px}
+.halo{position:absolute;width:154px;height:154px;border-radius:50%;background:#c9a9ee18;filter:blur(16px);animation:breathe 3s ease-in-out infinite}
+.pet-face{position:relative;z-index:1;width:126px;height:126px;border-radius:43% 57% 51% 49%;background:linear-gradient(145deg,#f3d9e8,#d9c8f2);box-shadow:inset -12px -13px 0 #b9a4d533,0 20px 55px #0005;transform:rotate(-7deg);animation:float 4s ease-in-out infinite}
+.pet-face:before,.pet-face:after{content:"";position:absolute;top:-12px;width:34px;height:43px;background:#dfcbed;border-radius:90% 10% 70% 20%;z-index:-1}.pet-face:before{left:18px;transform:rotate(-24deg)}.pet-face:after{right:18px;transform:rotate(24deg) scaleX(-1)}
+.eye{position:absolute;top:48px;width:10px;height:14px;border-radius:50%;background:#51445d}.eye.left{left:35px}.eye.right{right:35px}
+.cheek{position:absolute;top:68px;width:18px;height:11px;border-radius:50%;background:#e8aebe99}.cheek.left{left:18px}.cheek.right{right:18px}
+.mouth{position:absolute;left:56px;top:69px;width:15px;height:10px;border-bottom:2px solid #66516d;border-radius:50%}
+.spark{position:absolute;right:-20px;top:-18px;color:#e7d4ff;font-size:27px;animation:twinkle 1.8s ease-in-out infinite alternate}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #d9c8f233;border-radius:99px;background:#ffffff08;color:#e5d9f0;font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.dot{width:7px;height:7px;background:#b9e5ad;border-radius:50%;box-shadow:0 0 12px #b9e5ad;animation:pulse 1.6s infinite}
+footer{position:fixed;bottom:22px;left:20px;right:20px;display:flex;justify-content:space-between;color:#847b8e;font:9px "DM Mono",monospace;letter-spacing:.12em}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-10px) rotate(2deg)}}@keyframes breathe{50%{transform:scale(1.18);opacity:.65}}@keyframes twinkle{to{transform:rotate(18deg) scale(1.2);opacity:.65}}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #b9e5ad}}
+@media(max-width:560px){main{padding-top:62px}.brand{top:18px;left:18px}.mascot-wrap{width:180px;height:180px;margin:26px auto 22px}.pet-face{transform:scale(.9);animation:float 4s ease-in-out infinite}footer{font-size:8px;gap:12px;flex-wrap:wrap;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
 <main>
-<section class="hero section-shell"><div class="hero-copy"><div class="eyebrow"><span class="status-dot"></span> DISEÑO · CÓDIGO · INTELIGENCIA ARTIFICIAL <span class="eyebrow-index">[ 01 — 06 ]</span></div>
-<h1>Ideas ambiciosas.<br><span class="serif">Experiencias</span><br><span class="accent-word">que funcionan.</span></h1>
-<p class="hero-lead">Diseño y construyo productos digitales, webs y sistemas inteligentes. Una mezcla de criterio visual, tecnología y obsesión por los detalles.</p>
-<div class="hero-actions"><a class="button button-dark" href="#work">Explorar proyectos <span>↘</span></a><a class="quiet-link" href="#contact">Tengo una idea <span>↗</span></a></div>
-<div class="hero-foot"><span>DISPONIBLE PARA PROYECTOS SELECCIONADOS</span><span>ESPAÑA · REMOTO</span></div></div>
-<div class="hero-stage" aria-label="Composición visual abstracta de diseño digital"><div class="stage-grid"></div><div class="stage-ring ring-one"></div><div class="stage-ring ring-two"></div>
-<div class="stage-core"><div class="core-top"><span>CREATIVE TECHNOLOGY</span><span>AE® / 26</span></div><div class="core-symbol">A<span>✳</span></div><div class="core-bottom"><span>THINK / DESIGN / BUILD</span><span class="core-live"><i></i> SYSTEM ONLINE</span></div></div>
-<div class="stage-note note-a"><span class="note-index">01</span><span>Diseño con intención</span></div><div class="stage-note note-b"><span class="note-index">02</span><span>Tecnología útil</span></div><div class="stage-coordinate">40°25' N<br>03°42' W</div></div>
-<div class="hero-bottom-line"><span>NO ES SOLO CÓMO SE VE.</span><span>ES LO QUE HACE POSIBLE.</span><span>↓ SCROLL PARA DESCUBRIR</span></div></section>
-<section class="work-section section-shell" id="work"><div class="section-top"><div><div class="eyebrow">01 / SELECCIÓN DE TRABAJO</div><h2>Proyectos que<br><span class="serif">dicen más que mil palabras.</span></h2></div><p class="section-intro">Una selección de experiencias web y proyectos digitales. Cada enlace te lleva directamente a la web del proyecto.</p></div>
-<div class="work-grid">
-<a class="work-card work-wide" href="https://rudbdhduebejdjdvdj-rgb.github.io/Mica_Estetica/" target="_blank" rel="noopener noreferrer"><div class="work-image image-mica"><img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1400&q=85" alt="Ambiente de estética y bienestar" loading="lazy"><div class="browser-frame"><div class="browser-bar"><i></i><i></i><i></i><span>micaestetica.es</span></div><div class="mica-preview"><small>ESTÉTICA · CUIDADO · BIENESTAR</small><strong>Un momento<br>para volver a ti.</strong><span>DESCUBRIR TRATAMIENTOS ↗</span></div></div><span class="image-label">WEB EXPERIENCE / 001</span></div><div class="work-meta"><div><span class="work-type">WEB DESIGN · DEMOSTRACIÓN</span><h3>Mica Estética</h3><p>Una presencia digital elegante para un negocio de belleza y bienestar.</p></div><span class="round-arrow">↗</span></div></a>
-<a class="work-card" href="https://rudbdhduebejdjdvdj-rgb.github.io/Zampa_Pizzeria/" target="_blank" rel="noopener noreferrer"><div class="work-image image-zampa"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=85" alt="Pizza artesanal" loading="lazy"><div class="image-overlay"><span>ZAMPA</span><strong>GOOD FOOD.<br>GOOD MOOD.</strong><small>MENÚ · PEDIDOS · MARCA</small></div><span class="image-label">WEB EXPERIENCE / 002</span></div><div class="work-meta"><div><span class="work-type">WEB DESIGN · CONCEPTO</span><h3>Zampa Pizzería</h3><p>Identidad digital y experiencia para restauración.</p></div><span class="round-arrow">↗</span></div></a>
-<a class="work-card" href="https://rudbdhduebejdjdvdj-rgb.github.io/-Hong_Kong_Restaurante/" target="_blank" rel="noopener noreferrer"><div class="work-image image-hk"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=85" alt="Plato de cocina asiática" loading="lazy"><div class="image-overlay hk-overlay"><span>HONG KONG</span><strong>ASIAN<br>KITCHEN</strong><small>RESTAURANT EXPERIENCE</small></div><span class="image-label">WEB EXPERIENCE / 003</span></div><div class="work-meta"><div><span class="work-type">WEB DESIGN · CONCEPTO</span><h3>Hong Kong</h3><p>Una propuesta visual para un restaurante asiático.</p></div><span class="round-arrow">↗</span></div></a>
-<a class="work-card" href="https://rudbdhduebejdjdvdj-rgb.github.io/ChillFrog/" target="_blank" rel="noopener noreferrer"><div class="work-image image-frog"><div class="frog-orbit"></div><div class="frog-title"><small>SOLANA COMMUNITY PROJECT</small><strong>CHILL<br><em>FROG.</em></strong><span>GOOD VIBES. OPEN MINDS. BIG DREAMS.</span></div><span class="image-label">DIGITAL PRODUCT / 004</span></div><div class="work-meta"><div><span class="work-type">WEB3 · PROYECTO PROPIO</span><h3>ChillFrog</h3><p>Concepto de marca y ecosistema digital para comunidad Web3.</p></div><span class="round-arrow">↗</span></div></a>
-</div><p class="work-disclaimer">Mica Estética, Zampa y Hong Kong son demostraciones o conceptos web. ChillFrog es un proyecto propio en desarrollo.</p></section>
-<section class="manifesto-section" id="about"><div class="manifesto-inner section-shell"><div class="eyebrow">02 / FORMA DE PENSAR</div><div class="manifesto-copy"><h2>No hago tecnología<br>por hacer tecnología.<br><span class="serif">La hago útil.</span></h2><p>Me interesa el punto donde el diseño se encuentra con la ingeniería: webs que cuentan bien una historia, herramientas que eliminan trabajo repetitivo y productos que convierten una idea en algo que se puede usar.</p><div class="manifesto-signature">CURIOSIDAD COMO MOTOR <span>✳</span> DETALLE COMO ESTÁNDAR</div></div><div class="manifesto-index">AE®<br><span>INDEPENDENT<br>BY DESIGN</span></div></div></section>
-<section class="capabilities-section section-shell" id="capabilities"><div class="section-top"><div><div class="eyebrow">03 / CAPACIDADES</div><h2>Un equipo de ideas.<br><span class="serif">Una sola dirección.</span></h2></div><p class="section-intro">Desde la primera idea hasta el último detalle: diseño, desarrollo e integración tecnológica trabajando juntos.</p></div>
-<div class="capability-list"><article><span class="cap-num">01</span><div class="cap-icon">↗</div><div><h3>Diseño y desarrollo web</h3><p>Webs a medida, landing pages, experiencias responsive, rediseños y tiendas online.</p></div><span class="cap-tags">UI/UX · FRONTEND · E-COMMERCE</span></article>
-<article><span class="cap-num">02</span><div class="cap-icon">✳</div><div><h3>Inteligencia artificial</h3><p>Asistentes, chatbots, análisis inteligente e integración de modelos de IA en productos.</p></div><span class="cap-tags">LLM · CHATBOTS · API</span></article>
-<article><span class="cap-num">03</span><div class="cap-icon">⌘</div><div><h3>Automatización y sistemas</h3><p>Flujos de trabajo, integraciones entre herramientas y sistemas para ahorrar tiempo.</p></div><span class="cap-tags">WORKFLOWS · MCP · INTEGRATIONS</span></article>
-<article><span class="cap-num">04</span><div class="cap-icon">◈</div><div><h3>Productos y prototipos</h3><p>Apps, dashboards, herramientas internas y pruebas de concepto para validar ideas.</p></div><span class="cap-tags">PRODUCT · APP · PROTOTYPING</span></article></div></section>
-<section class="quote-section"><div class="quote-mark">“</div><blockquote>El buen diseño no necesita llamar la atención.<br><span>Se nota en cómo funciona.</span></blockquote><div class="quote-rule"></div><span class="quote-credit">PRINCIPIO DE TRABAJO / AE®</span></section>
-<section class="process-section section-shell" id="process"><div class="section-top"><div><div class="eyebrow">04 / MÉTODO</div><h2>De la pregunta<br><span class="serif">al producto.</span></h2></div><p class="section-intro">Un proceso transparente, con objetivos claros y decisiones explicadas. Sin humo y sin sorpresas.</p></div>
-<div class="process-grid"><article><span>01 — DISCOVERY</span><h3>Entender</h3><p>Objetivo, usuarios, contexto y alcance. Primero definimos el problema correcto.</p></article><article><span>02 — DIRECTION</span><h3>Dar forma</h3><p>Estructura, contenido y dirección visual. Acordamos qué vamos a construir.</p></article><article><span>03 — BUILD</span><h3>Construir</h3><p>Desarrollo, integraciones y revisiones. Cada parte se prueba en contexto.</p></article><article><span>04 — DELIVERY</span><h3>Entregar</h3><p>Revisión final, publicación y documentación para que puedas continuar.</p></article></div></section>
-<section class="estimator-section" id="estimator"><div class="section-shell estimator-shell"><div class="estimator-heading"><div class="eyebrow">05 / ESTIMADOR INTELIGENTE</div><h2>Tu proyecto,<br><span class="serif">con números claros.</span></h2><p>Configura lo que necesitas y obtén una estimación orientativa. La IA te ayuda a definir el alcance y detectar detalles que quizá falten.</p><div class="estimator-trust"><span>01 / SIN COMPROMISO</span><span>02 / PRECIO ORIENTATIVO</span><span>03 / REVISIÓN HUMANA</span></div></div>
-<div class="estimator-card"><form id="quoteForm"><div class="form-progress"><span>CONFIGURADOR DE PROYECTO</span><span id="stepLabel">01 — 04</span></div>
-<div class="form-group"><label for="projectType">¿Qué quieres construir?</label><select id="projectType" name="projectType"><option value="landing">Landing page</option><option value="business" selected>Web para empresa</option><option value="store">Tienda online</option><option value="webapp">Aplicación web / dashboard</option><option value="ai">Sistema con IA o automatización</option><option value="custom">Proyecto a medida</option></select></div>
-<div class="form-row"><div class="form-group"><label for="pages">Número de páginas</label><select id="pages" name="pages"><option value="1">1 página</option><option value="5" selected>2–5 páginas</option><option value="8">6–8 páginas</option><option value="12">9–12 páginas</option><option value="16">Más de 12</option></select></div><div class="form-group"><label for="design">Nivel de diseño</label><select id="design" name="design"><option value="standard">Limpio y profesional</option><option value="premium" selected>Premium a medida</option><option value="art">Dirección creativa avanzada</option></select></div></div>
-<div class="form-group"><label>¿Qué funcionalidades necesitas?</label><div class="feature-options">
-<label class="check-option"><input type="checkbox" name="features" value="Reservas o citas" data-price="350"><span>Reservas / citas</span><b>+</b></label><label class="check-option"><input type="checkbox" name="features" value="Pagos online" data-price="450"><span>Pagos online</span><b>+</b></label><label class="check-option"><input type="checkbox" name="features" value="Panel de administración" data-price="550"><span>Panel de administración</span><b>+</b></label><label class="check-option"><input type="checkbox" name="features" value="Chatbot con IA" data-price="500"><span>Chatbot con IA</span><b>+</b></label><label class="check-option"><input type="checkbox" name="features" value="SEO avanzado" data-price="250"><span>SEO avanzado</span><b>+</b></label><label class="check-option"><input type="checkbox" name="features" value="Multidioma" data-price="220"><span>Multidioma</span><b>+</b></label></div></div>
-<div class="form-group"><label for="details">Cuéntame un poco más <small>(opcional)</small></label><textarea id="details" name="details" rows="3" maxlength="1200" placeholder="Ej. Tengo una clínica y quiero mostrar tratamientos, recibir reservas y responder preguntas automáticamente..."></textarea></div>
-<div class="quote-result" aria-live="polite"><div><span>ESTIMACIÓN INICIAL</span><strong id="quoteRange">1.200 € – 1.800 €</strong><small id="quoteNote">Estimación orientativa, sin IVA.</small></div><div class="quote-spark">↗</div></div>
-<div class="form-actions"><button class="button button-dark" type="submit" id="aiQuoteButton">Analizar con IA <span>✳</span></button><button class="button button-quiet" type="button" id="copyQuote">Copiar resumen</button></div>
-<div class="ai-result" id="aiResult" hidden><div class="ai-result-head"><span>✳ ANÁLISIS DEL PROYECTO</span><span class="ai-status" id="aiStatus">IA</span></div><div id="aiText"></div></div>
-<div class="domain-addon" id="domainAddon">
- <div class="domain-addon-head"><div><span class="addon-kicker">EXTRAS / INFRAESTRUCTURA</span><h3>¿Quieres dominio y correo profesional?</h3><p>Añade un dominio propio y elige dónde gestionar tu correo. Puedes usar Gmail con Google Workspace o una alternativa gratuita.</p></div><label class="addon-toggle"><input type="checkbox" id="includeDomain"><span>Añadir</span></label></div>
- <div class="domain-addon-options" id="domainAddonOptions" hidden>
-  <div class="form-row">
-   <div class="form-group"><label for="domainExtension">Extensión del dominio</label><select id="domainExtension"><option value="com">.com</option><option value="es">.es</option></select></div>
-   <div class="form-group"><label for="emailProvider">Servicio de correo</label><select id="emailProvider"><option value="google">Gmail profesional · Google Workspace</option><option value="zoho">Zoho Mail · gratuito</option></select></div>
-  </div>
-  <div class="domain-cost-card" aria-live="polite">
-   <div class="domain-cost-line"><span>Dominio · primer año</span><strong id="domainFirstYear">—</strong></div>
-   <div class="domain-cost-line"><span>Correo · primer año</span><strong id="emailFirstYear">—</strong></div>
-   <div class="domain-cost-line domain-cost-total"><span>Total estimado primer año</span><strong id="domainTotalFirst">—</strong></div>
-   <div class="domain-cost-line"><span>Coste anual posterior estimado</span><strong id="domainRenewalTotal">—</strong></div>
-   <p id="domainCostNote">Precios orientativos según tarifas publicadas. El precio final y los impuestos se confirman en cada proveedor.</p>
-  </div>
-  <div class="domain-provider-links" id="domainProviderLinks">
-   <a href="https://www.ovhcloud.com/es-es/domains/" target="_blank" rel="noopener noreferrer">Ver dominios en OVHcloud ↗</a>
-   <a href="https://workspace.google.com/intl/es/business/" target="_blank" rel="noopener noreferrer">Contratar Google Workspace ↗</a>
-  </div>
-  <p class="domain-smallprint">Google Workspace Starter: precio anual por usuario con compromiso anual; la opción flexible cuesta más. Zoho gratuito permite un dominio y hasta 5 usuarios en centros de datos admitidos, pero el acceso es web y no incluye IMAP/POP. La disponibilidad del plan gratuito puede variar.</p>
- </div>
-</div>
-<p class="form-disclaimer">El cálculo es orientativo y no constituye una oferta vinculante. El presupuesto definitivo se confirma tras revisar requisitos, contenido, integraciones, plazos y mantenimiento.</p></form></div></div></section>
-<section class="contact-section section-shell" id="contact"><div class="contact-left"><div class="eyebrow">06 / CONTACTO</div><h2>Lo interesante<br><span class="serif">empieza hablando.</span></h2><p>Si tienes una idea, un negocio que necesita una mejor web o un proceso que te gustaría automatizar, cuéntamelo.</p><a class="contact-email" href="mailto:alejandro.87.estevez@gmail.com">alejandro.87.estevez@gmail.com <span>↗</span></a></div>
-<div class="contact-right"><div class="contact-card-top"><span>INICIAR CONVERSACIÓN</span><span>AE® / 2026</span></div><form id="contactForm"><label for="contactName">Tu nombre</label><input id="contactName" name="name" required placeholder="¿Cómo te llamas?"><label for="contactEmail">Tu email</label><input id="contactEmail" name="email" type="email" required placeholder="nombre@empresa.com"><label for="contactMessage">¿En qué estás pensando?</label><textarea id="contactMessage" name="message" rows="4" required placeholder="Cuéntame lo que necesitas..."></textarea><button class="button button-light" type="submit">Preparar mensaje <span>↗</span></button><small id="contactFeedback">Se abrirá tu aplicación de correo con el mensaje preparado.</small></form></div></section>
+<div class="brand"><span class="brand-mark">A.</span><span>AGENCIA ESTÉVEZ</span></div>
+<div class="kicker">Una nueva experiencia está tomando forma</div>
+<h1>Estamos construyendo<br><span>algo especial.</span></h1>
+<p class="lead">Estamos trabajando en nuestra nueva web para enseñarte todo lo que podemos crear. Volvemos muy pronto con ideas, proyectos y tecnología.</p>
+<div class="mascot-wrap" role="img" aria-label="Piña, la mascota y asistente de Agencia Estévez"><div class="orbit"></div><div class="halo"></div><div class="pet-face"><i class="eye left"></i><i class="eye right"></i><i class="cheek left"></i><i class="cheek right"></i><i class="mouth"></i><b class="spark">✦</b></div></div>
+<div class="pill"><span class="dot"></span> Piña está preparando todo</div>
 </main>
-
-<!-- Mascota IA para presupuestos -->
-<div class="quote-pet" id="quotePet">
- <button class="pet-launcher" id="petLauncher" type="button" aria-label="Abrir asistente de presupuestos" aria-expanded="false"><span class="pet-face" aria-hidden="true"><i class="pet-eye eye-left"></i><i class="pet-eye eye-right"></i><i class="pet-cheek cheek-left"></i><i class="pet-cheek cheek-right"></i><i class="pet-mouth"></i><b class="pet-spark">✦</b></span><span class="pet-launcher-label">¿Hablamos de tu proyecto?</span></button>
- <section class="pet-panel" id="petPanel" aria-label="Asistente de presupuestos" hidden>
-  <header class="pet-header"><span class="pet-mini-face" aria-hidden="true">✦</span><div><strong>Piña · tu asistente</strong><small>Te ayuda a dar forma a tu presupuesto</small></div><button id="petClose" type="button" aria-label="Cerrar asistente">×</button></header>
-  <div class="pet-messages" id="petMessages" aria-live="polite"><div class="pet-message pet-bot">¡Hola! Soy Piña ✨ Cuéntame qué te gustaría crear y te ayudaré a definir el proyecto y preparar una estimación orientativa.</div><div class="pet-suggestions"><button type="button" data-prompt="Quiero una página web para mi negocio.">Web para mi negocio</button><button type="button" data-prompt="Quiero una tienda online para vender productos.">Tienda online</button><button type="button" data-prompt="Quiero integrar inteligencia artificial o automatizaciones.">Una solución con IA</button></div></div>
-  <form class="pet-compose" id="petForm"><textarea id="petInput" rows="2" maxlength="1200" placeholder="Ej. Tengo una peluquería y quiero una web con reservas..." required></textarea><button type="submit" id="petSend" aria-label="Enviar mensaje">↑</button></form>
-  <p class="pet-footnote">Estimación orientativa · Sin compromiso · Revisión humana</p>
- </section>
-</div>
-\n<footer class="site-footer"><a class="wordmark footer-wordmark" href="#top"><span class="mark">A<span>.</span></span><span class="wordmark-name">ALEJANDRO ESTÉVEZ<small>INDEPENDENT DIGITAL STUDIO</small></span></a><span>DISEÑADO CON INTENCIÓN. CONSTRUIDO CON CURIOSIDAD.</span><a href="#top">VOLVER ARRIBA ↑</a><span>© <span id="year"></span> AE®</span></footer><script src="script.js"></script></body></html>
+<footer><span>DISEÑO · TECNOLOGÍA · IDEAS</span><span>AGENCIA ESTÉVEZ © 2026</span></footer>
+</body></html>

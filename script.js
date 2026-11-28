@@ -66,8 +66,8 @@ form.addEventListener('submit',async e=>{
 $('#contactForm').addEventListener('submit',e=>{
  e.preventDefault();const name=$('#contactName').value.trim(),email=$('#contactEmail').value.trim(),message=$('#contactMessage').value.trim();
  const subject=encodeURIComponent('Nueva consulta desde la web — '+name),body=encodeURIComponent('Nombre: '+name+'\nEmail: '+email+'\n\n'+message);
- window.location.href='mailto:alejandro.87.estevez@gmail.com?subject='+subject+'&body='+body;
- $('#contactFeedback').textContent='Si no se abre tu correo, escribe directamente a alejandro.87.estevez@gmail.com';
+ window.location.href='mailto:contacto@agenciaestevez.es?subject='+subject+'&body='+body;
+ $('#contactFeedback').textContent='Si no se abre tu correo, escribe directamente a contacto@agenciaestevez.es';
 });
 const revealObserver=('IntersectionObserver'in window)?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}}),{threshold:.12}):null;
 const revealNodes=$$('.work-card,.capability-list article,.process-grid article,.section-top,.manifesto-copy,.contact-left,.estimator-card');

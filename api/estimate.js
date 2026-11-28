@@ -4,6 +4,8 @@ export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   const allowedOrigins = new Set([
     "https://rudbdhduebejdjdvdj-rgb.github.io",
+    "https://agenciaestevez.es",
+    "https://www.agenciaestevez.es",
     "http://localhost:3000",
     "http://127.0.0.1:3000"
   ]);

@@ -27,7 +27,7 @@ function getQuote(){
  const email=provider==='google'?{first:81.60,renew:81.60}:{first:0,renew:0};
  const infrastructureFirst=includeDomain?domain.first+email.first:0;
  const infrastructureRenew=includeDomain?domain.renew+email.renew:0;
- return{low:projectLow+infrastructureFirst,high:projectHigh+infrastructureFirst,projectLow,projectHigh,type,pages,design,features:$('input[name="features"]:checked',form).map(i=>i.value),details:$('#details').value.trim(),includeDomain,extension,provider,domain,email,infrastructureFirst,infrastructureRenew};
+ return{low:projectLow+infrastructureFirst,high:projectHigh+infrastructureFirst,projectLow,projectHigh,type,pages,design,features:$$('input[name="features"]:checked',form).map(i=>i.value),details:$('#details').value.trim(),includeDomain,extension,provider,domain,email,infrastructureFirst,infrastructureRenew};
 }
 function updateDomainCosts(q){
  const options=$('#domainAddonOptions');if(!options)return;

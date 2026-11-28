@@ -143,3 +143,35 @@ body{background:var(--paper);color:var(--ink)}
 .domain-provider-links a{font-size:9px;color:#80649f;text-decoration:underline;text-underline-offset:3px}
 .domain-smallprint{font-size:8px;line-height:1.7;color:#8b8492;margin:13px 0 0}
 @media(max-width:680px){.domain-addon{padding:15px}.domain-addon-head{gap:10px}.domain-addon h3{font-size:17px}.domain-cost-line{font-size:9px}}
+
+/* Agencia Estévez — acabado blanco y limpio */
+:root{--paper:#fff;--paper2:#f7f8f5;--white:#fff;--ink:#202020;--dark:#202020;--line:rgba(32,32,32,.14);--muted:#70736c}
+body{background:#fff;color:#202020}
+.site-header{background:rgba(255,255,255,.94)}
+.hero-stage{background:#f7f8f5}
+.manifesto-section{background:#fff;color:#202020;border-top:1px solid #eceee9;border-bottom:1px solid #eceee9}
+.manifesto-section .eyebrow{color:#7d8c68}
+.manifesto-copy p{color:#666b61}
+.manifesto-copy h2 .serif{color:#819b46}
+.manifesto-inner:after{border-color:#9bb77b22;box-shadow:0 0 0 60px #9bb77b09,0 0 0 120px #9bb77b05}
+.manifesto-index{color:#819b46}
+.image-frog{background:linear-gradient(115deg,#f7f9f3 0%,#edf4e5 55%,#e1edcf 100%);color:#202820}
+.frog-orbit{border-color:#8eaa4355;box-shadow:0 0 45px #9dbb5520}
+.frog-title{color:#24331f}
+.frog-title small{color:#66755a}
+.image-label{color:#53634a;text-shadow:none}
+.work-description{padding:18px 0 0;max-width:900px}
+.work-description p{font-size:13px;line-height:1.9;color:#62675e;margin:0 0 12px}
+.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.project-tags span{border:1px solid #dfe5d6;border-radius:99px;padding:8px 11px;font:8px var(--mono);letter-spacing:.08em;color:#63724e;background:#fbfcf9}
+.project-frog{position:absolute;z-index:3;left:11%;top:50%;width:180px;height:155px;border-radius:48% 52% 45% 55%;background:radial-gradient(circle at 35% 25%,#efff80,#a2d93d 55%,#438c42);box-shadow:inset -12px -15px 0 #306a3a,0 18px 40px #526d3330;transform:translateY(-42%) rotate(-7deg)}
+.project-frog-eyes{position:absolute;left:23px;right:23px;top:-23px;display:flex;justify-content:space-between}
+.project-frog-eyes i{width:53px;height:58px;background:#b5e84c;border:5px solid #579a39;border-radius:50%;display:grid;place-items:center}
+.project-frog-eyes b{width:19px;height:29px;border-radius:50%;background:#171329;position:relative}
+.project-frog-eyes b:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;top:4px;left:4px}
+.project-frog-nose{position:absolute;left:82px;top:70px;width:16px;height:7px;border-radius:50%;background:#397a35}
+.project-frog-smile{position:absolute;left:62px;top:88px;width:55px;height:20px;border-bottom:3px solid #326c36;border-radius:50%}
+.project-frog-cheek{position:absolute;top:91px;width:19px;height:8px;background:#ff82ac;border-radius:50%;opacity:.8}
+.project-frog-cheek.left{left:20px}.project-frog-cheek.right{right:20px}
+.image-frog .frog-title{margin-left:170px}
+@media(max-width:700px){.project-frog{left:5%;width:125px;height:112px}.project-frog-eyes{left:16px;right:16px;top:-17px}.project-frog-eyes i{width:39px;height:43px;border-width:4px}.project-frog-eyes b{width:14px;height:22px}.project-frog-nose{left:57px;top:50px}.project-frog-smile{left:43px;top:67px;width:42px}.project-frog-cheek{top:68px;width:14px}.project-frog-cheek.left{left:13px}.project-frog-cheek.right{right:13px}.image-frog .frog-title{margin-left:100px}.frog-title strong{font-size:clamp(38px,11vw,60px)}.work-description p{font-size:12px}}
